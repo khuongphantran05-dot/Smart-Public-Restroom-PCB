@@ -1,0 +1,28 @@
+<html>
+<head>
+<meta charset="utf-8">
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6;">
+<h2>GIẢI THÍCH VỀ CÔNG SUẤT Pd CỦA MOSFET BSS123</h2>
+<p>Bạn đang thắc mắc tại sao tính ra 0.32W. Rất có thể bạn đã rơi vào 1 trong 2 trường hợp sau:</p>
+
+<h3>1. Bạn đang tính công suất của... BÓNG ĐÈN, chứ không phải MOSFET</h3>
+<p>Nếu bạn dùng công thức P = U x I, với dòng điện I = 0.018A (tức 18mA)</p>
+<ul>
+<li>Có thể có lúc bạn nhớ nhầm điện áp đèn là 18V: <strong>P = 18V x 0.018A = 0.324W (làm tròn là 0.32W)</strong>.</li>
+<li><strong>Giải thích:</strong> Đây là công suất mà BÓNG ĐÈN tiêu thụ để phát sáng và tỏa nhiệt. Còn MOSFET chỉ đóng vai trò là "cái công tắc", dòng điện 18mA đi qua nó nhưng điện áp thực tế rơi trên nó gần như bằng 0V. Do đó nó không hề phải gánh mức công suất 0.32W này. Thực tế nó chỉ tỏa ra mức nhiệt lượng siêu nhỏ (khoảng 0.002W) do nội trở.</li>
+</ul>
+
+<h3>2. Bạn đang tính Giới hạn Pd(max) ở nhiệt độ phòng là 38 độ C (Trường hợp này bạn tính RẤT ĐÚNG!)</h3>
+<p>Công thức tính giới hạn công suất tản nhiệt tối đa của MOSFET là:</p>
+<p><strong>Pd(max) = (Nhiệt độ lõi tối đa - Nhiệt độ môi trường) / Hệ số tản nhiệt</strong></p>
+<ul>
+<li>Nhiệt độ lõi tối đa trước khi bốc khói theo thông số của BSS123 = 150 độ C</li>
+<li>Hệ số tản nhiệt của vỏ SOT-23 = 350</li>
+<li>Nếu bạn lấy nhiệt độ môi trường (ví dụ phòng mùa hè ở Việt Nam) là 38 độ C</li>
+<li>Thì tính ra: <strong>Pd(max) = (150 - 38) / 350 = 112 / 350 = 0.32 W</strong></li>
+</ul>
+<p><strong>Giải thích:</strong> Nếu bạn tính theo cách 2 này, bạn đang tư duy kỹ thuật cực kỳ xuất sắc (phương pháp này gọi là Derating - giảm trừ công suất chịu đựng theo nhiệt độ môi trường). Ý nghĩa của nó là: vào một ngày trời rất nóng (38 độ C), giới hạn chịu đựng của linh kiện sẽ bị giảm từ 0.36W xuống chỉ còn 0.32W.</p>
+<p>Nhưng bạn yên tâm, tải của chúng ta chỉ ép nó tỏa ra có 0.002W, nên dù giới hạn chịu đựng có bị tụt xuống 0.32W thì nó vẫn an toàn tuyệt đối (khoảng cách an toàn dư gấp hàng trăm lần).</p>
+</body>
+</html>
